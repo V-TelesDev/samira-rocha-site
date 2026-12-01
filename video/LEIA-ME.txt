@@ -1,0 +1,2 @@
+Coloque aqui um arquivo chamado hero.mp4 (5 a 10 segundos, sem som, de preferência na vertical).
+Ele aparece automaticamente no lugar da foto do hero. Sem ele, o site usa a foto normalmente.

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samira Rocha | Personal Trainer — Treinamento Feminino</title>
+<meta name="description" content="Samira Rocha, personal trainer e atleta Bikini. Treinamento feminino de verdade, com acompanhamento e resultado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Unbounded:wght@400;600;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="cursor" id="cursor"></div>
+
+<nav id="nav">
+  <a href="#topo" class="logo">Samira<b>Rocha</b></a>
+  <div class="nav-links">
+    <a href="#sobre">Sobre</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#jornada">Jornada</a>
+    <a href="#quiz">Qual plano?</a>
+    <a href="#resultados">Resultados</a>
+    <a href="#faq">Dúvidas</a>
+  </div>
+  <a href="https://wa.me/5562993761625" target="_blank" rel="noopener" class="btn btn-primary nav-cta">Quero treinar</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16M4 16h16"/></svg>
+  </button>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="topo">
+  <div class="blob b1" data-parallax="0.25"></div>
+  <div class="blob b2" data-parallax="-0.15"></div>
+  <div class="grain"></div>
+
+  <figure class="hero-photo fx">
+    <img src="img/hero-praia.webp" alt="Samira Rocha na praia, sentada num barco com o céu azul ao fundo">
+    <canvas id="heroGL" aria-hidden="true"></canvas>
+    <!-- VÍDEO: coloque um arquivo em video/hero.mp4 (5–10s, sem som) ao lado do index.html e ele substitui a foto automaticamente -->
+    <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto"><source src="video/hero.mp4" type="video/mp4"></video>
+    <span class="leak"></span>
+    <div class="viewfinder" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="rec">REC</span></div>
+    <span class="shine"></span>
+    <span class="grain-img"></span>
+    <span class="chip"><i></i>Vagas abertas</span>
+  </figure>
+
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow fade-up">Personal Trainer · Treinamento Feminino</div>
+      <h1>
+        <span class="line"><span>Treine</span></span>
+        <span class="line"><span class="serif">de verdade.</span></span>
+        <span class="line"><span class="grad">Tenha resultado.</span></span>
+      </h1>
+      <div class="hero-bottom">
+        <p class="fade-up">Sou <strong>Samira Rocha</strong>, personal trainer, atleta Bikini e mãe solo. Te ensino a treinar do jeito certo e a ver resultado, mesmo com a rotina corrida.</p>
+        <div class="hero-actions fade-up">
+          <a href="https://wa.me/5562993761625" target="_blank" rel="noopener" class="btn btn-primary">Falar no WhatsApp
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#servicos" class="btn btn-ghost">Ver planos</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint"><i></i>Role</div>
+  <div class="hero-badge" aria-hidden="true">
+    <svg viewBox="0 0 120 120">
+      <defs><path id="circle" d="M60,60 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/></defs>
+      <text><textPath href="#circle">Treino feminino ✦ Atleta Bikini ✦</textPath></text>
+      <circle cx="60" cy="60" r="6" fill="#ff3d9a"/>
+    </svg>
+  </div>
+</header>
+
+<!-- 1. NOME COM A FOTO DENTRO DAS LETRAS -->
+<section class="mask-sec" id="maskSec" aria-label="Samira no palco">
+  <div class="mask-sticky">
+    <div class="mask-img fx">
+      <img src="img/palco.webp" alt="Samira Rocha competindo na categoria Bikini">
+      <span class="grain-img"></span>
+    </div>
+    <canvas class="mask-canvas" id="maskCanvas" aria-hidden="true"></canvas>
+    <div class="mask-cap" id="maskCap"><span class="k">Role para entrar ↓</span></div>
+    <div class="mask-end" id="maskEnd">
+      <h3>Do palco <em>para o</em><br>seu treino.</h3>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Treinamento feminino</span><span>Hipertrofia</span><span>Fisiculturismo</span><span>Constância</span><span>Força</span><span>Autoestima</span>
+    <span>Treinamento feminino</span><span>Hipertrofia</span><span>Fisiculturismo</span><span>Constância</span><span>Força</span><span>Autoestima</span>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="wrap about-grid">
+    <div class="portrait fx reveal">
+      <img class="portrait-img" src="img/academia.webp" alt="Samira Rocha na academia" data-parallax-inner="0.06">
+      <span class="grain-img"></span>
+      <div class="portrait-inner">
+      </div>
+    </div>
+    <div class="about-text">
+      <span class="sec-num reveal">01 · Sobre mim</span>
+      <h2 class="split-words" data-split>Prazer, Samira</h2>
+      <p class="lead reveal" data-delay="1">Eu sei como é dividir o dia entre filho, trabalho e academia. Por isso eu monto treino que <em>dá pra cumprir</em>, não treino bonito no papel.</p>
+      <p class="body reveal" data-delay="2">Compito na categoria Bikini, então tudo o que eu passo pras minhas alunas eu testo primeiro em mim. Aqui eu pego essa experiência e monto um plano pensando no seu corpo, no seu tempo e no que você quer alcançar.</p>
+      <div class="pillars">
+        <div class="pillar reveal" data-delay="1"><small>Vida real</small><strong>Mãe solo</strong></div>
+        <div class="pillar reveal" data-delay="2"><small>Palco</small><strong>Atleta Bikini</strong></div>
+        <div class="pillar reveal" data-delay="3"><small>Profissão</small><strong>Personal Trainer</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 + 5. FICHA DE ATLETA + JORNADA -->
+<section id="jornada">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num reveal">02 · Minha história</span>
+        <h2 class="split-words" data-split style="margin-top:18px">Da rotina ao palco</h2>
+      </div>
+      <p class="reveal" data-delay="1">Não comecei pronta. Cada fase me ensinou alguma coisa que hoje eu uso com as minhas alunas.</p>
+    </div>
+    <div class="journey-grid">
+      <div class="badge-wrap reveal">
+        <!-- Confirme os dados com a Samira -->
+        <article class="athlete" id="athlete">
+          <div class="band"><span>Credencial de atleta</span><span>Bikini</span></div>
+          <div class="top">
+            <div class="ph"><img src="img/campea.webp" alt="Samira Rocha com a faixa e a coroa de campeã Overall"></div>
+            <div class="num">2026<small>Campeã Overall</small></div>
+          </div>
+          <p class="bio">Atleta de fisiculturismo na categoria Bikini e personal trainer. Em 2026 conquistou o título de campeã Overall em competições da liga NPC/Musclecontest.</p>
+          <dl>
+            <div><dt>Atleta</dt><dd>Samira Rocha</dd></div>
+            <div><dt>Modalidade</dt><dd>Fisiculturismo · Bikini</dd></div>
+            <div><dt>Liga</dt><dd>NPC / Musclecontest</dd></div>
+            <div><dt>Título</dt><dd>Campeã Overall 2026</dd></div>
+            <div><dt>Profissão</dt><dd>Personal Trainer</dd></div>
+          </dl>
+          <div class="barcode"></div>
+        </article>
+      </div>
+      <div class="timeline" id="timeline">
+        <div class="tl-track"><div class="tl-fill" id="tlFill"></div></div>
+        <div class="tl-item reveal"><span class="tl-dot"></span><span class="k">Capítulo 01</span><h4>Mãe solo</h4><p>Filho, trabalho, casa, tudo ao mesmo tempo. Foi aí que eu entendi que o melhor treino é aquele que cabe no seu dia.</p></div>
+        <div class="tl-item reveal"><span class="tl-dot"></span><span class="k">Capítulo 02</span><h4>Comecei a levar a sério</h4><p>Fui atrás de estudar, ajustei a técnica e parei de faltar. O corpo mudou e a cabeça mudou junto.</p></div>
+        <div class="tl-item reveal"><span class="tl-dot"></span><span class="k">Capítulo 03</span><h4>Subi no palco</h4><p>Competir na Bikini me ensinou muita coisa sobre disciplina, detalhe e cabeça no lugar.</p></div>
+        <div class="tl-item reveal"><span class="tl-dot"></span><span class="k">Capítulo 04</span><h4>Agora é a sua vez</h4><p>Hoje eu passo tudo isso pras minhas alunas. Se eu consegui com a rotina que eu tenho, você também consegue.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS (scroll horizontal) -->
+<section class="services" id="servicos">
+  <div class="h-scroll" id="hScroll">
+    <div class="h-sticky">
+      <div class="wrap" style="width:100%">
+        <div class="sec-head">
+          <div>
+            <span class="sec-num">03 · Serviços</span>
+            <h2 style="margin-top:18px">Como eu posso te ajudar</h2>
+          </div>
+          <p>Escolhe o que combina mais com você. Em todos você fala direto comigo.</p>
+        </div>
+      </div>
+      <div class="h-track" id="hTrack">
+        <article class="card">
+          <span class="num">01</span>
+          <div>
+            <h3>Consultoria online</h3>
+            <p>Eu monto seu treino, te mando os vídeos dos exercícios e a gente vai ajustando pelo WhatsApp. Dá pra treinar de onde você estiver.</p>
+            <ul><li>Planilha personalizada</li><li>Vídeos de execução</li><li>Ajustes mensais</li></ul>
+          </div>
+        </article>
+        <article class="card">
+          <span class="num">02</span>
+          <div>
+            <h3>Personal presencial</h3>
+            <p>Eu do seu lado no treino, corrigindo postura, ajustando carga e te puxando quando precisar.</p>
+            <ul><li>Correção de técnica</li><li>Evolução de carga</li><li>Eu te puxo no treino</li></ul>
+          </div>
+        </article>
+        <article class="card">
+          <span class="num">03</span>
+          <div>
+            <h3>Treinamento feminino</h3>
+            <p>Foco em glúteo, perna e definição, respeitando o corpo da mulher e o seu ciclo.</p>
+            <ul><li>Hipertrofia</li><li>Definição</li><li>Força</li></ul>
+          </div>
+        </article>
+        <article class="card">
+          <span class="num">04</span>
+          <div>
+            <h3>Rumo ao palco</h3>
+            <p>Quer subir no palco? Eu te ajudo com o treino e com a pose, porque passei por isso também.</p>
+            <ul><li>Periodização</li><li>Treino de pose</li><li>Pré-contest</li></ul>
+          </div>
+        </article>
+        <article class="card cta-card">
+          <h3>Não sabe qual escolher?</h3>
+          <p>Me chama no WhatsApp, me conta o que você quer e eu te falo o que faz mais sentido.</p>
+          <a href="https://wa.me/5562993761625" target="_blank" rel="noopener" class="btn btn-primary" style="align-self:flex-start">Me chama
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </article>
+      </div>
+      <div class="wrap" style="width:100%"><div class="h-progress"><i id="hBar"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. QUIZ -->
+<section class="quiz-sec" id="quiz">
+  <div class="blob b1" style="top:-30%;right:-10%"></div>
+  <div class="blob b2" style="bottom:-40%;left:-10%"></div>
+  <div class="wrap" style="position:relative">
+    <div class="sec-head" style="justify-content:center;text-align:center;flex-direction:column;align-items:center">
+      <span class="sec-num reveal">04 · Qual plano é pra você?</span>
+      <h2 class="split-words" data-split style="max-width:none">Responde rapidinho</h2>
+    </div>
+    <div class="quiz reveal" id="quizBox">
+      <div class="quiz-top"><span id="qStep">Pergunta 1 de 3</span><span>Leva 20 segundos</span></div>
+      <div class="quiz-bar"><i id="qBar"></i></div>
+      <div class="quiz-stage">
+        <div class="q active" data-key="objetivo">
+          <h3>Qual é o seu principal objetivo?</h3>
+          <div class="opts">
+            <button class="opt" data-v="ganhar massa e glúteos"><span class="e">🍑</span>Ganhar massa e glúteos</button>
+            <button class="opt" data-v="emagrecer e definir"><span class="e">🔥</span>Emagrecer e definir</button>
+            <button class="opt" data-v="competir no palco"><span class="e">🏆</span>Subir no palco</button>
+            <button class="opt" data-v="começar do zero com saúde"><span class="e">🌱</span>Começar do zero</button>
+          </div>
+        </div>
+        <div class="q" data-key="formato">
+          <h3>Como você prefere treinar?</h3>
+          <div class="opts">
+            <button class="opt" data-v="presencial"><span class="e">🤝</span>Com você do meu lado</button>
+            <button class="opt" data-v="online"><span class="e">📱</span>Sozinha, com o treino pronto</button>
+          </div>
+        </div>
+        <div class="q" data-key="nivel">
+          <h3>Qual é o seu nível hoje?</h3>
+          <div class="opts">
+            <button class="opt" data-v="iniciante"><span class="e">1️⃣</span>Iniciante</button>
+            <button class="opt" data-v="intermediária"><span class="e">2️⃣</span>Intermediária</button>
+            <button class="opt" data-v="avançada"><span class="e">3️⃣</span>Avançada</button>
+          </div>
+        </div>
+        <div class="q q-result">
+          <span class="sec-num">Seu plano ideal</span>
+          <div class="plan grad" id="qPlan">—</div>
+          <p id="qDesc"></p>
+          <div class="q-actions">
+            <a class="btn btn-primary" id="qWa" href="#" target="_blank" rel="noopener">Enviar no WhatsApp
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <button class="link-btn" id="qRestart">Refazer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MÉTODO -->
+<section id="metodo">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num reveal">05 · Como funciona</span>
+        <h2 class="split-words" data-split style="margin-top:18px">Do primeiro papo ao resultado</h2>
+      </div>
+      <p class="reveal" data-delay="1">Não tem fórmula pronta. A ideia é você evoluir sem se machucar e sem largar no meio do caminho.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><span class="n">ETAPA 01</span><h4>Conversa</h4><p>Quero saber o que você quer, como é sua rotina e se tem alguma limitação.</p></div>
+      <div class="step reveal" data-delay="1"><span class="n">ETAPA 02</span><h4>Avaliação</h4><p>Medidas, fotos e um teste de como você está hoje, pra gente saber de onde está partindo.</p></div>
+      <div class="step reveal" data-delay="2"><span class="n">ETAPA 03</span><h4>Seu treino</h4><p>Monto o treino pensando em você, e ele vai ficando mais puxado conforme você evolui.</p></div>
+      <div class="step reveal" data-delay="3"><span class="n">ETAPA 04</span><h4>Evolução</h4><p>A gente vai acompanhando e ajustando até o resultado aparecer.</p></div>
+    </div>
+
+    <div class="stats">
+      <div class="stat reveal"><div class="v grad"><span data-count="12.4" data-decimals="1">0</span> mil</div><div class="l">pessoas acompanham minha rotina no Instagram</div></div>
+      <div class="stat reveal" data-delay="1"><div class="v"><span data-count="100" data-suffix="%">0</span></div><div class="l">dos treinos montados do zero pra cada aluna</div></div>
+      <div class="stat reveal" data-delay="2"><div class="v"><span data-count="1">0</span>:1</div><div class="l">você fala direto comigo, sem assistente no meio</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTADOS -->
+<section class="results" id="resultados">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num reveal">06 · Resultados</span>
+        <h2 class="split-words" data-split style="margin-top:18px">Quem não desiste vê resultado</h2>
+      </div>
+      <p class="reveal" data-delay="1">Um pouco dos treinos, do palco e da evolução das alunas. Lá no Instagram tem muito mais.</p>
+    </div>
+    <div class="ba-wrap">
+      <!-- ANTES/DEPOIS: troque os placeholders por <img src="..."> (só com autorização da aluna) -->
+      <div class="ba reveal" id="ba">
+        <div class="side before"><div class="ph-txt">Foto “antes” da aluna</div></div>
+        <div class="side after"><div class="ph-txt">Foto “depois” da aluna</div></div>
+        <span class="lbl l">Antes</span><span class="lbl r">Depois</span>
+        <div class="handle"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois">
+      </div>
+      <div class="ba-text reveal" data-delay="1">
+        <span class="sec-num">Antes e depois</span>
+        <h3>Arrasta pro lado</h3>
+        <p>Alunas que seguiram o plano direitinho. Cada corpo tem seu tempo, e tá tudo bem.</p>
+        <div class="ba-dots" id="baDots"><button class="on">1</button><button>2</button><button>3</button></div>
+      </div>
+    </div>
+    <div class="gallery">
+      <div class="g reveal"><div class="fill" data-parallax-inner="0.12"></div><div class="cap">Resultados <em>01</em></div></div>
+      <div class="g reveal" data-delay="1"><div class="fill" data-parallax-inner="0.18"></div><div class="cap">Fisiculturismo <em>02</em></div></div>
+      <div class="g reveal" data-delay="2"><div class="fill" data-parallax-inner="0.1"></div><div class="cap">Treino <em>03</em></div></div>
+      <div class="g reveal" data-delay="1"><div class="fill" data-parallax-inner="0.15"></div><div class="cap">Alunas <em>04</em></div></div>
+      <div class="g reveal" data-delay="2"><div class="fill" data-parallax-inner="0.1"></div><div class="cap">Esportes novos <em>05</em></div></div>
+    </div>
+    <div style="margin-top:48px;text-align:center" class="reveal">
+      <a href="https://www.instagram.com/samirarocha_21/" target="_blank" rel="noopener" class="btn btn-ghost">Ver no Instagram @samirarocha_21
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap faq-grid">
+    <div>
+      <span class="sec-num reveal">07 · Dúvidas</span>
+      <h2 class="split-words" data-split style="margin-top:18px">Ficou alguma dúvida?</h2>
+    </div>
+    <div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Nunca treinei. Posso começar com você?<span class="plus"></span></button>
+        <div class="faq-a"><div><p>Pode sim! A gente começa do seu nível e vai subindo no seu ritmo. Primeiro eu te ensino a fazer certo.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Tenho pouco tempo. Funciona mesmo assim?<span class="plus"></span></button>
+        <div class="faq-a"><div><p>Funciona. Eu monto o treino com os dias e o tempo que você tem de verdade. Treinar sempre vale mais do que treinar muito de vez em quando.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Como funciona a consultoria online?<span class="plus"></span></button>
+        <div class="faq-a"><div><p>Você recebe o treino montado pra você e os vídeos dos exercícios, e qualquer dúvida é só me chamar. Conforme você evolui eu vou ajustando.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Como faço para começar?<span class="plus"></span></button>
+        <div class="faq-a"><div><p>Só me chamar no WhatsApp. A gente conversa um pouco e eu te mostro o plano que combina com você.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="final">
+  <div class="blob b1"></div>
+  <div class="wrap" style="position:relative">
+    <span class="eyebrow reveal" style="justify-content:center">Sua vez</span>
+    <h2 class="split-words" data-split>Bora treinar <span class="grad">de verdade?</span></h2>
+    <p class="reveal" data-delay="1">Eu atendo poucas alunas por vez pra conseguir acompanhar todo mundo de perto. Me chama e vamos começar.</p>
+    <a href="https://wa.me/5562993761625" target="_blank" rel="noopener" class="btn btn-primary reveal" data-delay="2">Quero começar
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span>© <span id="year"></span> Samira Rocha · Personal Trainer</span>
+  <div class="socials">
+    <a href="https://www.instagram.com/samirarocha_21/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://wa.me/5562993761625" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</footer>
+
+<a href="https://wa.me/5562993761625" target="_blank" rel="noopener" class="wa-float" id="waFloat" aria-label="Falar com a Samira no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg>
+  <span>Fale comigo</span>
+</a>
+
+
+
+<script src="js/main.js" defer></script>
+<script src="js/efeitos.js" defer></script>
+<script src="js/hero-webgl.js" defer></script>
+</body>
+</html>
