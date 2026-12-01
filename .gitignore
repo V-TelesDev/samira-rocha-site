@@ -1,0 +1,20 @@
+# Variáveis de ambiente e segredos
+.env
+.env.*
+*.pem
+*.key
+
+# Logs
+*.log
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependências
+node_modules/
+
+# Editores
+.vscode/
+.idea/
