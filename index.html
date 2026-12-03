@@ -3,11 +3,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Samira Rocha | Personal Trainer — Treinamento Feminino</title>
-<meta name="description" content="Samira Rocha, personal trainer e atleta Bikini. Treinamento feminino de verdade, com acompanhamento e resultado.">
+<title>Samira Rocha | Personal Trainer · Treinamento Feminino</title>
+<meta name="description" content="Samira Rocha, personal trainer e campeã Overall NPC/Musclecontest 2026 na categoria Bikini. Treino feminino online ou presencial, com acompanhamento de perto.">
+<meta name="theme-color" content="#09070d">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<!-- Prévia do link (WhatsApp, Instagram, LinkedIn).
+     Ao publicar, troque og:image e og:url pelos endereços completos, ex.: https://seudominio.com.br/img/og.jpg -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Samira Rocha | Personal Trainer">
+<meta property="og:description" content="Treino feminino com a campeã Overall NPC/Musclecontest 2026. Online ou presencial.">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://seudominio.com.br/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Samira Rocha",
+  "jobTitle": "Personal Trainer",
+  "description": "Personal trainer e atleta de fisiculturismo na categoria Bikini. Treinamento feminino online e presencial.",
+  "award": "Campeã Overall NPC/Musclecontest 2026, categoria Bikini",
+  "address": { "@type": "PostalAddress", "addressLocality": "Goiânia", "addressRegion": "GO", "addressCountry": "BR" },
+  "telephone": "+55 62 99376-1625",
+  "sameAs": ["https://www.instagram.com/samirarocha_21/"]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Unbounded:wght@400;600;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 
 </head>
@@ -20,11 +46,12 @@
   <a href="#topo" class="logo">Samira<b>Rocha</b></a>
   <div class="nav-links">
     <a href="#sobre">Sobre</a>
-    <a href="#servicos">Serviços</a>
     <a href="#jornada">Jornada</a>
+    <a href="#servicos">Serviços</a>
     <a href="#quiz">Qual plano?</a>
     <a href="#resultados">Resultados</a>
     <a href="#faq">Dúvidas</a>
+    <span class="nav-ind" aria-hidden="true"></span>
   </div>
   <a href="https://wa.me/5562993761625" target="_blank" rel="noopener" class="btn btn-primary nav-cta">Quero treinar</a>
   <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">
@@ -33,13 +60,13 @@
 </nav>
 
 <!-- HERO -->
-<header class="hero" id="topo">
+<header class="hero" id="topo" data-bg="#09070d">
   <div class="blob b1" data-parallax="0.25"></div>
   <div class="blob b2" data-parallax="-0.15"></div>
   <div class="grain"></div>
 
   <figure class="hero-photo fx">
-    <img src="img/hero-praia.webp" alt="Samira Rocha na praia, sentada num barco com o céu azul ao fundo">
+    <img src="img/hero-praia.webp" fetchpriority="high" alt="Samira Rocha na praia, sentada num barco com o céu azul ao fundo">
     <canvas id="heroGL" aria-hidden="true"></canvas>
     <!-- VÍDEO: coloque um arquivo em video/hero.mp4 (5–10s, sem som) ao lado do index.html e ele substitui a foto automaticamente -->
     <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto"><source src="video/hero.mp4" type="video/mp4"></video>
@@ -81,10 +108,10 @@
 </header>
 
 <!-- 1. NOME COM A FOTO DENTRO DAS LETRAS -->
-<section class="mask-sec" id="maskSec" aria-label="Samira no palco">
+<section class="mask-sec" id="maskSec" data-bg="#09070d" aria-label="Samira no palco">
   <div class="mask-sticky">
     <div class="mask-img fx">
-      <img src="img/palco.webp" alt="Samira Rocha competindo na categoria Bikini">
+      <img src="img/palco.webp" loading="lazy" decoding="async" alt="Samira Rocha competindo na categoria Bikini">
       <span class="grain-img"></span>
     </div>
     <canvas class="mask-canvas" id="maskCanvas" aria-hidden="true"></canvas>
@@ -103,10 +130,10 @@
 </div>
 
 <!-- SOBRE -->
-<section id="sobre">
+<section id="sobre" data-bg="#09070d">
   <div class="wrap about-grid">
     <div class="portrait fx reveal">
-      <img class="portrait-img" src="img/academia.webp" alt="Samira Rocha na academia" data-parallax-inner="0.06">
+      <img class="portrait-img" src="img/academia.webp" loading="lazy" decoding="async" alt="Samira Rocha na academia" data-parallax-inner="0.06">
       <span class="grain-img"></span>
       <div class="portrait-inner">
       </div>
@@ -115,25 +142,24 @@
       <span class="sec-num reveal">01 · Sobre mim</span>
       <h2 class="split-words" data-split>Prazer, Samira</h2>
       <p class="lead reveal" data-delay="1">Eu sei como é dividir o dia entre filho, trabalho e academia. Por isso eu monto treino que <em>dá pra cumprir</em>, não treino bonito no papel.</p>
-      <p class="body reveal" data-delay="2">Compito na categoria Bikini, então tudo o que eu passo pras minhas alunas eu testo primeiro em mim. Aqui eu pego essa experiência e monto um plano pensando no seu corpo, no seu tempo e no que você quer alcançar.</p>
+      <p class="body reveal" data-delay="2">Compito na categoria Bikini e acredito que a prática faz toda a diferença. Por isso, tudo o que aplico com minhas alunas é testado e vivenciado primeiro por mim. Assim, uno minha experiência como atleta ao conhecimento técnico para desenvolver um planejamento individualizado, respeitando seu corpo, sua rotina e seus objetivos.</p>
       <div class="pillars">
-        <div class="pillar reveal" data-delay="1"><small>Vida real</small><strong>Mãe solo</strong></div>
-        <div class="pillar reveal" data-delay="2"><small>Palco</small><strong>Atleta Bikini</strong></div>
-        <div class="pillar reveal" data-delay="3"><small>Profissão</small><strong>Personal Trainer</strong></div>
+        <div class="pillar reveal" data-delay="1"><small>Foco</small><strong>Treino feminino</strong></div>
+        <div class="pillar reveal" data-delay="2"><small>Formato</small><strong>Online ou presencial</strong></div>
+        <div class="pillar reveal" data-delay="3"><small>Contato</small><strong>Direto comigo</strong></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- 4 + 5. FICHA DE ATLETA + JORNADA -->
-<section id="jornada">
+<section id="jornada" data-bg="#0d0914">
   <div class="wrap">
     <div class="sec-head">
       <div>
         <span class="sec-num reveal">02 · Minha história</span>
         <h2 class="split-words" data-split style="margin-top:18px">Da rotina ao palco</h2>
       </div>
-      <p class="reveal" data-delay="1">Não comecei pronta. Cada fase me ensinou alguma coisa que hoje eu uso com as minhas alunas.</p>
     </div>
     <div class="journey-grid">
       <div class="badge-wrap reveal">
@@ -141,7 +167,7 @@
         <article class="athlete" id="athlete">
           <div class="band"><span>Credencial de atleta</span><span>Bikini</span></div>
           <div class="top">
-            <div class="ph"><img src="img/campea.webp" alt="Samira Rocha com a faixa e a coroa de campeã Overall"></div>
+            <div class="ph"><img src="img/campea.webp" loading="lazy" decoding="async" alt="Samira Rocha com a faixa e a coroa de campeã Overall"></div>
             <div class="num">2026<small>Campeã Overall</small></div>
           </div>
           <p class="bio">Atleta de fisiculturismo na categoria Bikini e personal trainer. Em 2026 conquistou o título de campeã Overall em competições da liga NPC/Musclecontest.</p>
@@ -158,7 +184,7 @@
       <div class="timeline" id="timeline">
         <div class="tl-track"><div class="tl-fill" id="tlFill"></div></div>
         <div class="tl-item reveal"><span class="tl-dot"></span><span class="k">Capítulo 01</span><h4>Mãe solo</h4><p>Filho, trabalho, casa, tudo ao mesmo tempo. Foi aí que eu entendi que o melhor treino é aquele que cabe no seu dia.</p></div>
-        <div class="tl-item reveal"><span class="tl-dot"></span><span class="k">Capítulo 02</span><h4>Comecei a levar a sério</h4><p>Fui atrás de estudar, ajustei a técnica e parei de faltar. O corpo mudou e a cabeça mudou junto.</p></div>
+        <div class="tl-item reveal"><span class="tl-dot"></span><span class="k">Capítulo 02</span><h4>Comecei a levar a sério</h4><p>Decidi investir em conhecimento, aperfeiçoar minha técnica e, acima de tudo, manter a consistência. Os resultados começaram a aparecer não só no meu físico, mas também na minha mentalidade. Percebi que a transformação vai muito além do espelho: ela começa na disciplina e se reflete em todas as áreas da vida.</p></div>
         <div class="tl-item reveal"><span class="tl-dot"></span><span class="k">Capítulo 03</span><h4>Subi no palco</h4><p>Competir na Bikini me ensinou muita coisa sobre disciplina, detalhe e cabeça no lugar.</p></div>
         <div class="tl-item reveal"><span class="tl-dot"></span><span class="k">Capítulo 04</span><h4>Agora é a sua vez</h4><p>Hoje eu passo tudo isso pras minhas alunas. Se eu consegui com a rotina que eu tenho, você também consegue.</p></div>
       </div>
@@ -166,67 +192,81 @@
   </div>
 </section>
 
-<!-- SERVIÇOS (scroll horizontal) -->
-<section class="services" id="servicos">
-  <div class="h-scroll" id="hScroll">
-    <div class="h-sticky">
-      <div class="wrap" style="width:100%">
-        <div class="sec-head">
-          <div>
-            <span class="sec-num">03 · Serviços</span>
-            <h2 style="margin-top:18px">Como eu posso te ajudar</h2>
-          </div>
-          <p>Escolhe o que combina mais com você. Em todos você fala direto comigo.</p>
+<!-- DESTAQUE: CAMPEÃ OVERALL 2026 -->
+<section class="champ" id="campea" data-bg="#0c0810">
+  <div class="champ-glow" aria-hidden="true"></div>
+  <div class="sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="wrap champ-grid">
+    <div class="champ-text">
+      <span class="sec-num reveal">Conquista · 2026</span>
+      <h2 class="champ-title" aria-label="Campeã Overall 2026">
+        <span class="line reveal"><span class="gold">Campeã</span></span>
+        <span class="line reveal" data-delay="1"><span class="gold">Overall</span></span>
+        <span class="line reveal" data-delay="2"><span class="champ-year">2026</span></span>
+      </h2>
+      <p class="reveal" data-delay="2">Em 2026, conquistei o título de Campeã Overall pela liga NPC/Musclecontest, na categoria Bikini. Essa conquista é resultado de anos de dedicação, disciplina, preparação e constância. Mais do que um título, essa trajetória fortaleceu minha experiência e meu conhecimento sobre o treinamento físico, que aplico no desenvolvimento de estratégias individualizadas para cada aluna, sempre respeitando suas necessidades e objetivos.</p>
+      <ul class="champ-meta reveal" data-delay="3">
+        <li><small>Liga</small>NPC / Musclecontest</li>
+        <li><small>Categoria</small>Bikini</li>
+        <li><small>Título</small>Overall</li>
+      </ul>
+    </div>
+    <figure class="champ-photo fx reveal-clip">
+      <img src="img/campea.webp" loading="lazy" decoding="async" alt="Samira Rocha com a coroa e a faixa de campeã Overall" data-parallax-inner="0.07">
+      <span class="grain-img"></span>
+      <span class="gold-sweep" aria-hidden="true"></span>
+    </figure>
+  </div>
+</section>
+
+<!-- SERVIÇOS: grade numa folha clara -->
+<section class="services light-sheet" id="servicos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num reveal">03 · Serviços</span>
+        <h2 class="split-words" data-split style="margin-top:18px">Como eu posso te ajudar</h2>
+      </div>
+      <p class="reveal" data-delay="1">Escolhe o que combina mais com você. Em todos você fala direto comigo.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="card reveal">
+        <span class="num">01</span>
+        <div class="card-body">
+          <h3>Consultoria online</h3>
+          <p>Eu monto seu treino, te mando os vídeos dos exercícios e a gente vai ajustando pelo WhatsApp. Dá pra treinar de onde você estiver.</p>
+          <ul><li>Planilha personalizada</li><li>Vídeos de execução</li><li>Ajustes mensais</li></ul>
         </div>
-      </div>
-      <div class="h-track" id="hTrack">
-        <article class="card">
-          <span class="num">01</span>
-          <div>
-            <h3>Consultoria online</h3>
-            <p>Eu monto seu treino, te mando os vídeos dos exercícios e a gente vai ajustando pelo WhatsApp. Dá pra treinar de onde você estiver.</p>
-            <ul><li>Planilha personalizada</li><li>Vídeos de execução</li><li>Ajustes mensais</li></ul>
-          </div>
-        </article>
-        <article class="card">
-          <span class="num">02</span>
-          <div>
-            <h3>Personal presencial</h3>
-            <p>Eu do seu lado no treino, corrigindo postura, ajustando carga e te puxando quando precisar.</p>
-            <ul><li>Correção de técnica</li><li>Evolução de carga</li><li>Eu te puxo no treino</li></ul>
-          </div>
-        </article>
-        <article class="card">
-          <span class="num">03</span>
-          <div>
-            <h3>Treinamento feminino</h3>
-            <p>Foco em glúteo, perna e definição, respeitando o corpo da mulher e o seu ciclo.</p>
-            <ul><li>Hipertrofia</li><li>Definição</li><li>Força</li></ul>
-          </div>
-        </article>
-        <article class="card">
-          <span class="num">04</span>
-          <div>
-            <h3>Rumo ao palco</h3>
-            <p>Quer subir no palco? Eu te ajudo com o treino e com a pose, porque passei por isso também.</p>
-            <ul><li>Periodização</li><li>Treino de pose</li><li>Pré-contest</li></ul>
-          </div>
-        </article>
-        <article class="card cta-card">
-          <h3>Não sabe qual escolher?</h3>
-          <p>Me chama no WhatsApp, me conta o que você quer e eu te falo o que faz mais sentido.</p>
-          <a href="https://wa.me/5562993761625" target="_blank" rel="noopener" class="btn btn-primary" style="align-self:flex-start">Me chama
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </article>
-      </div>
-      <div class="wrap" style="width:100%"><div class="h-progress"><i id="hBar"></i></div></div>
+      </article>
+      <article class="card reveal" data-delay="1">
+        <span class="num">02</span>
+        <div class="card-body">
+          <h3>Personal presencial</h3>
+          <p>Eu do seu lado no treino, corrigindo postura, ajustando carga e te puxando quando precisar.</p>
+          <ul><li>Correção de técnica</li><li>Evolução de carga</li><li>Eu te puxo no treino</li></ul>
+        </div>
+      </article>
+      <article class="card reveal" data-delay="2">
+        <span class="num">03</span>
+        <div class="card-body">
+          <h3>Treinamento feminino</h3>
+          <p>Foco em glúteo, perna e definição, respeitando o corpo da mulher e o seu ciclo.</p>
+          <ul><li>Hipertrofia</li><li>Definição</li><li>Força</li></ul>
+        </div>
+      </article>
+      <article class="card cta-card reveal" data-delay="3">
+        <h3>Não sabe qual escolher?</h3>
+        <p>Me chama no WhatsApp, me conta o que você quer e eu te falo o que faz mais sentido.</p>
+        <a href="https://wa.me/5562993761625" target="_blank" rel="noopener" class="btn btn-primary">Me chama
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </article>
     </div>
   </div>
 </section>
 
 <!-- 6. QUIZ -->
-<section class="quiz-sec" id="quiz">
+<section class="quiz-sec" id="quiz" data-bg="#120c1b">
   <div class="blob b1" style="top:-30%;right:-10%"></div>
   <div class="blob b2" style="bottom:-40%;left:-10%"></div>
   <div class="wrap" style="position:relative">
@@ -279,7 +319,7 @@
 </section>
 
 <!-- MÉTODO -->
-<section id="metodo">
+<section id="metodo" data-bg="#09070d">
   <div class="wrap">
     <div class="sec-head">
       <div>
@@ -291,7 +331,7 @@
     <div class="steps">
       <div class="step reveal"><span class="n">ETAPA 01</span><h4>Conversa</h4><p>Quero saber o que você quer, como é sua rotina e se tem alguma limitação.</p></div>
       <div class="step reveal" data-delay="1"><span class="n">ETAPA 02</span><h4>Avaliação</h4><p>Medidas, fotos e um teste de como você está hoje, pra gente saber de onde está partindo.</p></div>
-      <div class="step reveal" data-delay="2"><span class="n">ETAPA 03</span><h4>Seu treino</h4><p>Monto o treino pensando em você, e ele vai ficando mais puxado conforme você evolui.</p></div>
+      <div class="step reveal" data-delay="2"><span class="n">ETAPA 03</span><h4>Seu treino</h4><p>Monto o treino pensando em você e vamos adaptando de acordo com seu progresso e necessidade.</p></div>
       <div class="step reveal" data-delay="3"><span class="n">ETAPA 04</span><h4>Evolução</h4><p>A gente vai acompanhando e ajustando até o resultado aparecer.</p></div>
     </div>
 
@@ -304,7 +344,7 @@
 </section>
 
 <!-- RESULTADOS -->
-<section class="results" id="resultados">
+<section class="results" id="resultados" data-bg="#100c17">
   <div class="wrap">
     <div class="sec-head">
       <div>
@@ -345,7 +385,7 @@
 </section>
 
 <!-- FAQ -->
-<section id="faq">
+<section id="faq" data-bg="#0b0911">
   <div class="wrap faq-grid">
     <div>
       <span class="sec-num reveal">07 · Dúvidas</span>
@@ -373,7 +413,11 @@
 </section>
 
 <!-- CTA FINAL -->
-<section class="final">
+<section class="final" data-bg="#09070d">
+  <div class="final-bg fx" aria-hidden="true">
+    <img src="img/palco.webp" loading="lazy" decoding="async" alt="" data-parallax-inner="0.12">
+    <span class="grain-img"></span>
+  </div>
   <div class="blob b1"></div>
   <div class="wrap" style="position:relative">
     <span class="eyebrow reveal" style="justify-content:center">Sua vez</span>

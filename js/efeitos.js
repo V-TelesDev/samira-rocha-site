@@ -81,6 +81,13 @@
   }
   let t = false;
   addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(() => { frame(); t = false; }); } }, { passive: true });
+  // no celular o botão flutuante sai da frente enquanto a pessoa rola
+  let idle;
+  addEventListener('scroll', () => {
+    if (innerWidth > 960) return;
+    wa.classList.add('scrolling'); clearTimeout(idle);
+    idle = setTimeout(() => wa.classList.remove('scrolling'), 900);
+  }, { passive: true });
   addEventListener('resize', () => { setOrigin(); frame(); });
   (document.fonts ? document.fonts.load('400 100px Anton') : Promise.resolve()).then(() => { setOrigin(); frame(); });
   setOrigin(); frame();

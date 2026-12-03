@@ -1,4 +1,4 @@
-/* Base: entrada do hero, revelações ao rolar, contadores, menu, parallax, serviços em scroll horizontal, FAQ e cursor */
+/* Base: entrada do hero, revelações ao rolar, contadores, menu (com indicador), parallax, cor de fundo por seção, folha clara, botões magnéticos, FAQ e cursor */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.getElementById('year').textContent = new Date().getFullYear();
@@ -38,6 +38,14 @@
     });
   }, { threshold: 0.18, rootMargin: '0px 0px -40px 0px' });
   document.querySelectorAll('.reveal, [data-split], .step').forEach(el => io.observe(el));
+  // .reveal-clip começa com clip-path fechado (área visível zero), então o observer não o detecta:
+  // observa o pai e revela o filho junto
+  const clipIO = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.querySelectorAll(':scope > .reveal-clip').forEach(el => el.classList.add('in'));
+    clipIO.unobserve(e.target);
+  }), { threshold: 0.2 });
+  document.querySelectorAll('.reveal-clip').forEach(el => clipIO.observe(el.parentElement));
 
   // Contadores
   function countUp(root) {
@@ -54,15 +62,46 @@
     });
   }
 
-  // Nav, progresso, parallax, scroll horizontal
+  // Nav, progresso, parallax, indicador do menu, cor de fundo, folha clara
   const nav = document.getElementById('nav');
   const bar = document.getElementById('progress');
-  const hScroll = document.getElementById('hScroll');
-  const hTrack = document.getElementById('hTrack');
-  const hBar = document.getElementById('hBar');
   const pars = [...document.querySelectorAll('[data-parallax]')];
   const inners = [...document.querySelectorAll('[data-parallax-inner]')];
-  const desktopH = () => !reduce;
+  const links = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+  const ind = document.querySelector('.nav-ind');
+  const bgSections = [...document.querySelectorAll('[data-bg]')];
+  const sheet = document.querySelector('.light-sheet');
+  let currentBg = '';
+
+  // menu: barrinha desliza até o link da seção visível
+  function updateNav(h){
+    let active = null;
+    links.forEach(a => {
+      const sec = document.querySelector(a.getAttribute('href'));
+      if (sec && sec.getBoundingClientRect().top < h * .45) active = a;
+    });
+    links.forEach(a => a.classList.toggle('active', a === active));
+    if (!ind) return;
+    if (!active || active.offsetParent === null) { ind.style.opacity = 0; return; }
+    ind.style.opacity = 1;
+    ind.style.width = active.offsetWidth + 'px';
+    ind.style.transform = `translateX(${active.offsetLeft}px)`;
+  }
+
+  // cor de fundo muda suave conforme a seção que está no meio da tela
+  function updateBg(h){
+    let bg = null;
+    bgSections.forEach(sec => { const r = sec.getBoundingClientRect(); if (r.top < h * .5 && r.bottom > h * .5) bg = sec.dataset.bg; });
+    if (bg && bg !== currentBg) { currentBg = bg; document.body.style.backgroundColor = bg; }
+  }
+
+  // folha clara dos serviços cresce ao entrar na tela
+  function updateSheet(h){
+    if (!sheet || reduce) return;
+    const r = sheet.getBoundingClientRect();
+    const p = Math.min(Math.max((h - r.top) / (h * .7), 0), 1);
+    sheet.style.transform = `scale(${0.92 + p * 0.08})`;
+  }
 
   let ticking = false;
   function onScroll() {
@@ -80,19 +119,26 @@
       });
     }
 
-    if (desktopH()) {
-      const r = hScroll.getBoundingClientRect();
-      const total = hScroll.offsetHeight - h;
-      const p = Math.min(Math.max(-r.top / total, 0), 1);
-      const max = hTrack.scrollWidth - innerWidth + innerWidth * 0.1;
-      hTrack.style.transform = `translate3d(${-p * Math.max(max, 0)}px,0,0)`;
-      hBar.style.transform = `scaleX(${p})`;
-    }
+    updateNav(h);
+    updateBg(h);
+    updateSheet(h);
     ticking = false;
   }
   addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
   addEventListener('resize', onScroll);
   onScroll();
+
+  // Botões magnéticos: puxam levemente na direção do cursor
+  if (matchMedia('(pointer: fine)').matches && !reduce) {
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('mousemove', e => {
+        const r = btn.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        btn.style.translate = `${dx * .25}px ${dy * .35}px`;
+      });
+      btn.addEventListener('mouseleave', () => { btn.style.translate = '0px 0px'; });
+    });
+  }
 
   // FAQ
   document.querySelectorAll('.faq-q').forEach(b => b.addEventListener('click', () => {

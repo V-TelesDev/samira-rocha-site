@@ -13,7 +13,8 @@ Tudo o que foi usado no site da Samira, explicado para reaproveitar em outros pr
   - ⚠️ Não use `text-shadow` em texto com degradê, porque a sombra aparece através das letras transparentes e escurece o texto. Use `text-shadow: none` nesse elemento.
 
 ### Tipografia com contraste
-- Título condensado (**Anton**) + serifa itálica (**Instrument Serif**) para uma palavra de destaque + sans de leitura (**Manrope**). Títulos de seção em **Unbounded**.
+- Títulos em **Anton** (condensada), uma palavra de destaque em **Instrument Serif** itálica e texto corrido em **Manrope**. Três famílias no máximo.
+- Anton só tem peso 400: use `font-synthesis: none` no `body` para o navegador não criar um negrito falso, e `font-weight: 400` nos títulos.
 - Tamanhos fluidos com `clamp(min, vw, max)`.
 
 ### Granulado (grain)
@@ -48,7 +49,8 @@ O JS envolve cada palavra em `.w > span` (mesmo dentro de `<span class="grad">`)
 ### Parallax
 `data-parallax="0.25"` move o elemento `y * fator`. `data-parallax-inner` move a imagem dentro de um container com `overflow:hidden`, de acordo com a distância do centro da tela. A imagem precisa ser cerca de 116% maior que o container para as bordas não aparecerem.
 
-### Seção fixa com scroll horizontal (cards de serviço)
+### Seção fixa com scroll horizontal
+> Só vale a pena com 5 cards ou mais. Com poucos cards, o movimento lateral fica curto e parece travado: use uma grade com revelação escalonada.
 Wrapper com `height: 340vh` e filho `position: sticky; top: 0; height: 100vh`. O progresso `p = -rect.top / (alturaWrapper - innerHeight)` move a trilha com `translateX(-p * (scrollWidth - innerWidth))`.
 
 ### Máscara de texto que "mergulha" na foto (SAMIRA)
@@ -126,3 +128,41 @@ O efeito dá vida a uma foto estática: nuvens e cabelo se mexem, e o rosto e o 
 - `@media (prefers-reduced-motion: reduce)` desliga as animações e mostra tudo estático (sticky vira estático, máscara escondida).
 - Cursor personalizado só com `(pointer: fine)`. Tilt e acompanhamento do mouse só no desktop.
 - `alt` descritivo nas fotos, `aria-label` nos botões só com ícone, `aria-hidden` nos elementos decorativos.
+
+---
+
+## 9. Revisão v2 (o que entrou depois da avaliação de frontend)
+
+### Seção em "folha clara" no meio do site
+Oito seções escuras seguidas cansam. Uma seção com fundo claro (`--paper: #f5f1f9`), cantos arredondados e uma pequena margem lateral parece uma folha por cima da página. Ao entrar na tela, ela cresce de `scale(.92)` para `scale(1)`, conforme o progresso da rolagem. Dentro dela, as cores de texto são próprias (`--ink`, `--ink-2`), e os cards ficam brancos, com sombra lilás e o degradê da marca no hover.
+
+### Cor de fundo que muda por seção
+Cada seção tem `data-bg="#..."`. No scroll, a seção que cruza o meio da tela define o `background-color` do `body`, com `transition: background-color 1.1s`. Use tons escuros próximos entre si, como preto, roxo bem escuro e um tom quente. Seções que tinham fundo próprio passam a ser transparentes.
+
+### Indicador da seção atual no menu
+Um `<span class="nav-ind">` dentro de `.nav-links`. O link ativo é o último cuja seção tem `top < innerHeight * .45`. A barrinha recebe `width = link.offsetWidth` e `translateX(link.offsetLeft)`, com transição. A ordem dos links precisa ser a mesma das seções na página.
+
+### Botões magnéticos
+No `mousemove` do botão: `translate = (dx * .25, dy * .35)` em relação ao centro. No `mouseleave`, volta a `0 0`. Use a propriedade **`translate`** (e não `transform`), para não brigar com o `transform` das animações de revelação e de hover. Só com `(pointer: fine)`.
+
+### Texto dourado com brilho
+Degradê dourado (`#b9852f → #f3d48e → #fff6dc → #f3d48e → #b9852f`) com `background-size: 220%` e `background-position` animado em `alternate`. O ano vem em contorno com `-webkit-text-stroke` dourado. Na foto: um reflexo diagonal em `mix-blend-mode: overlay`, e brilhos pequenos (`box-shadow` dourado + `scale/opacity` em loop) espalhados pela seção.
+
+### Revelar foto com clip-path
+`clip-path: inset(100% 0 0 0 round 28px)` → `inset(0 round 28px)` em 1,5 s.
+⚠️ Com o clip-path fechado, a área visível do elemento é zero e o **IntersectionObserver nunca dispara**. Observe o elemento pai e adicione a classe `.in` no filho.
+
+### Hero no celular
+A foto ocupa só os 66% de cima (`height: 66svh`), com `mask-image` que some embaixo. Um degradê escuro fica atrás do texto, e o título é menor. O rosto fica no terço de cima e o texto embaixo, sem cobrir o rosto.
+
+### Botão flutuante que não atrapalha
+No celular, ganha a classe `.scrolling` enquanto a pessoa rola e volta 900 ms depois que ela para. Assim, ele nunca fica em cima do conteúdo que ela está lendo.
+
+### Prévia de link e SEO
+- `og:title`, `og:description`, `og:image` (1200×630, com caminho absoluto quando publicado), `twitter:card = summary_large_image`, `theme-color`.
+- Favicon em SVG (fundo escuro + "SR" em degradê).
+- `application/ld+json` do tipo `Person`, com cargo, prêmio, cidade e Instagram.
+- A imagem de prévia é gerada com Pillow: foto com o lado esquerdo esmaecido, nome em Anton com degradê e selo dourado do título.
+
+### Desempenho
+`fetchpriority="high"` na foto do hero, `loading="lazy"` e `decoding="async"` nas outras fotos, e só os pesos de fonte usados na URL do Google Fonts.

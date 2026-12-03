@@ -154,11 +154,7 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,5.4vw,4.8re
 .pillar strong{font-family:var(--display);font-size:1rem;font-weight:600;letter-spacing:-.02em}
 
 /* ---------- Serviços: scroll horizontal fixo ---------- */
-.services{padding:0}
-.h-scroll{position:relative;height:340vh}
-.h-sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:0 5vw}
-.h-sticky .sec-head{margin-bottom:48px}
-.h-track{display:flex;gap:28px;will-change:transform}
+
 .card{flex:0 0 min(440px,82vw);min-height:460px;border-radius:28px;padding:36px;display:flex;flex-direction:column;justify-content:space-between;background:var(--surface);border:1px solid var(--line);position:relative;overflow:hidden;transition:border-color .5s}
 .card::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:0;transition:opacity .6s var(--ease)}
 .card:hover{border-color:transparent}
@@ -177,8 +173,6 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,5.4vw,4.8re
 .card.cta-card h3{font-size:2rem}
 .card.cta-card p{color:#4a4453}
 .card.cta-card:hover p{color:#4a4453}
-.h-progress{margin-top:42px;height:2px;background:var(--line);border-radius:2px;overflow:hidden;max-width:1400px;width:100%}
-.h-progress i{display:block;height:100%;width:100%;background:var(--grad);transform-origin:0;transform:scaleX(0)}
 
 /* ---------- Método / processo ---------- */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
@@ -428,7 +422,131 @@ footer .socials a:hover{color:var(--pink)}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal,.fade-up{opacity:1;transform:none}
   .hero h1 .line span,.split-words .w>span{transform:none}
-  .h-scroll{height:auto}
-  .h-sticky{position:static;height:auto;padding:100px 5vw}
-  .h-track{flex-wrap:wrap;transform:none!important}
 }
+
+
+/* ==========================================================
+   v2 · Revisão de design (bugs, destaque, folha clara, acabamento)
+   ========================================================== */
+:root{
+  --gray-2:#8d869a;            /* contraste AA sobre o fundo escuro */
+  --display:'Anton',Impact,sans-serif;
+  --gold-1:#f3d48e; --gold-2:#fff6dc; --gold-3:#b9852f;
+  --ink:#140f1c; --ink-2:#5b5366; --paper:#f5f1f9; --paper-line:#e6dff0;
+}
+body{font-synthesis:none;transition:background-color 1.1s var(--ease)}
+
+/* ---------- Tipografia unificada (Anton nos títulos) ---------- */
+h2{font-family:var(--display);font-weight:400;letter-spacing:.005em;font-size:clamp(2.6rem,6.2vw,5.8rem);line-height:.94}
+.logo{font-family:var(--display);font-weight:400;letter-spacing:.03em;font-size:1.3rem}
+.sec-num{font-family:var(--body);font-weight:700;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase}
+.card h3,.step h4,.tl-item h4,.ba-text h3,.pillar strong,.marquee-track span{font-family:var(--display);font-weight:400;letter-spacing:.01em}
+.card h3{font-size:1.9rem;line-height:1}
+.step h4{font-size:1.55rem}
+.tl-item h4{font-size:clamp(1.6rem,2.6vw,2.2rem)}
+.pillar strong{font-size:1.2rem}
+.ba-text h3{font-size:clamp(1.9rem,3.4vw,2.8rem)}
+.card .num,.stat .v{font-family:var(--display);font-weight:400;letter-spacing:0}
+.q h3,.faq-q{font-family:var(--body);font-weight:800;letter-spacing:-.02em}
+.final h2{font-size:clamp(3rem,9vw,8.4rem)}
+
+/* ---------- Menu: indicador da seção atual ---------- */
+.nav-links{position:relative}
+.nav-links a::after{display:none}
+.nav-links a.active{color:var(--white)}
+.nav-ind{position:absolute;left:0;bottom:-10px;height:2px;width:0;border-radius:2px;background:var(--grad);opacity:0;
+  transition:transform .55s var(--ease),width .55s var(--ease),opacity .3s;pointer-events:none}
+
+/* ---------- Botões magnéticos ---------- */
+.btn{transition:transform .4s var(--ease),box-shadow .4s,translate .45s var(--ease),color .3s}
+
+/* ---------- Destaque: Campeã Overall 2026 ---------- */
+.champ{position:relative;overflow:hidden;padding:160px 5vw}
+.champ-glow{position:absolute;right:-10%;top:10%;width:70vw;height:70vw;max-width:900px;max-height:900px;border-radius:50%;
+  background:radial-gradient(circle,rgba(243,212,142,.22),rgba(139,61,255,.12) 45%,transparent 70%);filter:blur(30px);pointer-events:none}
+.champ-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:6vw;align-items:center;position:relative;z-index:2}
+.champ .sec-num{color:var(--gold-1)}
+.champ-title{max-width:none;font-size:clamp(4.2rem,11vw,10.5rem);line-height:.92;margin:22px 0 30px;text-transform:uppercase}
+.champ-title .line{display:block}
+.gold{background:linear-gradient(100deg,var(--gold-3) 0%,var(--gold-1) 25%,var(--gold-2) 42%,var(--gold-1) 58%,var(--gold-3) 80%,var(--gold-1) 100%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:goldshine 4.5s ease-in-out infinite alternate}
+@keyframes goldshine{from{background-position:100% 0}to{background-position:0% 0}}
+.champ-year{color:transparent;-webkit-text-stroke:2px var(--gold-1)}
+.champ-text>p{color:var(--gray);max-width:520px;font-size:1.08rem;margin-bottom:34px}
+.champ-meta{list-style:none;display:flex;gap:12px;flex-wrap:wrap}
+.champ-meta li{border:1px solid rgba(243,212,142,.28);border-radius:16px;padding:14px 18px;font-weight:700;background:rgba(243,212,142,.04)}
+.champ-meta small{display:block;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-1);font-weight:700;margin-bottom:4px}
+.champ-photo{position:relative;margin:0;aspect-ratio:4/5;border-radius:28px;overflow:hidden;border:1px solid rgba(243,212,142,.35);
+  box-shadow:0 50px 100px -40px rgba(243,212,142,.35)}
+.champ-photo img{position:absolute;left:0;top:-7%;width:100%;height:114%;object-fit:cover;object-position:center 18%;
+  filter:contrast(1.08) saturate(.95) brightness(.95);will-change:transform}
+.champ-photo.fx::before{background:linear-gradient(200deg,rgba(243,212,142,.35) 0%,rgba(255,61,154,.18) 50%,rgba(76,29,149,.45) 100%)}
+.gold-sweep{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:overlay;
+  background:linear-gradient(115deg,transparent 38%,rgba(255,240,200,.55) 50%,transparent 62%);background-size:260% 100%;animation:sweep 5s ease-in-out 1s infinite}
+@keyframes sweep{0%{background-position:160% 0}50%,100%{background-position:-60% 0}}
+.reveal-clip{clip-path:inset(100% 0 0 0 round 28px);transition:clip-path 1.5s var(--ease)}
+.reveal-clip.in{clip-path:inset(0 0 0 0 round 28px)}
+.sparkles{position:absolute;inset:0;pointer-events:none;z-index:1}
+.sparkles i{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--gold-2);box-shadow:0 0 12px 3px rgba(243,212,142,.7);opacity:0;animation:twinkle 3.6s ease-in-out infinite}
+.sparkles i:nth-child(1){left:55%;top:18%;animation-delay:.2s}.sparkles i:nth-child(2){left:62%;top:72%;animation-delay:1.1s}
+.sparkles i:nth-child(3){left:88%;top:30%;animation-delay:2s}.sparkles i:nth-child(4){left:94%;top:62%;animation-delay:.7s}
+.sparkles i:nth-child(5){left:12%;top:20%;animation-delay:1.6s}.sparkles i:nth-child(6){left:40%;top:86%;animation-delay:2.6s}
+.sparkles i:nth-child(7){left:75%;top:12%;animation-delay:3s}.sparkles i:nth-child(8){left:30%;top:45%;animation-delay:.9s}
+.sparkles i:nth-child(9){left:50%;top:55%;animation-delay:2.3s}.sparkles i:nth-child(10){left:82%;top:88%;animation-delay:1.4s}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+
+/* ---------- Serviços: "folha" clara (quebra o ritmo escuro) ---------- */
+.light-sheet{background:var(--paper);color:var(--ink);margin:0 clamp(8px,1.4vw,22px);border-radius:clamp(28px,3.5vw,52px);
+  padding:clamp(90px,10vw,140px) 5vw;transform-origin:50% 0;will-change:transform}
+.light-sheet .sec-num{color:#d1206f}
+.light-sheet h2{color:var(--ink)}
+.light-sheet .sec-head p{color:var(--ink-2)}
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.light-sheet .card{min-height:440px;justify-content:flex-start;background:#fff;border:1px solid var(--paper-line);
+  box-shadow:0 30px 60px -40px rgba(76,29,149,.35);transition:transform .5s var(--ease),box-shadow .5s,border-color .5s}
+.light-sheet .card:hover{transform:translateY(-8px);box-shadow:0 40px 70px -35px rgba(255,61,154,.5)}
+.light-sheet .card .card-body{margin-top:44px}
+.light-sheet .card .num{-webkit-text-stroke-color:#c9bfd8}
+.light-sheet .card h3{color:var(--ink)}
+.light-sheet .card p{color:var(--ink-2)}
+.light-sheet .card li{border-color:var(--paper-line);color:#3a3344}
+.light-sheet .card:hover h3,.light-sheet .card:hover p,.light-sheet .card:hover li{color:#fff}
+.light-sheet .card:hover .num{-webkit-text-stroke-color:rgba(255,255,255,.75)}
+.light-sheet .card h3,.light-sheet .card p,.light-sheet .card li{transition:color .45s}
+.light-sheet .card.cta-card{background:var(--ink);border-color:var(--ink);justify-content:center;gap:22px}
+.light-sheet .card.cta-card h3{color:#fff;font-size:2.3rem}
+.light-sheet .card.cta-card p{color:#b9b1c6}
+.light-sheet .card.cta-card .btn{align-self:flex-start}
+
+/* ---------- CTA final com foto ---------- */
+.final{position:relative}
+.final-bg{position:absolute;inset:0;overflow:hidden;opacity:.6}
+.final-bg img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;object-position:center 22%;
+  filter:grayscale(.2) contrast(1.1) brightness(.55);will-change:transform}
+.final-bg.fx::after{background:radial-gradient(ellipse at 50% 50%,transparent 20%,rgba(9,7,13,.9) 85%),linear-gradient(180deg,var(--bg) 0%,transparent 30%,transparent 70%,var(--bg) 100%)}
+.final .wrap{z-index:2}
+
+/* ---------- Seções que agora usam a cor do body (transição) ---------- */
+.quiz-sec,.results{background:transparent}
+
+/* ---------- Bugs no celular ---------- */
+.quiz-top{gap:8px 16px;flex-wrap:wrap}
+@media (max-width:1100px){.svc-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:960px){
+  /* hero: rosto no terço de cima, texto embaixo */
+  .hero-photo{bottom:auto;height:66svh;-webkit-mask-image:linear-gradient(180deg,#000 58%,transparent 100%);mask-image:linear-gradient(180deg,#000 58%,transparent 100%)}
+  .hero-photo.fx::after{background:linear-gradient(180deg,rgba(9,7,13,.5) 0%,transparent 16%,transparent 32%,rgba(9,7,13,.82) 58%,rgba(9,7,13,.97) 100%)}
+  .hero .eyebrow{text-shadow:0 2px 14px rgba(9,7,13,.9)}
+  .hero h1{font-size:clamp(2.7rem,13.5vw,4rem)}
+  .hero-bottom{margin-top:22px}
+  .hero-bottom p{font-size:1rem;margin-bottom:22px}
+  .champ{padding:110px 6vw}
+  .champ-grid{grid-template-columns:1fr;gap:48px}
+  .champ-title{font-size:clamp(3.6rem,19vw,6rem)}
+  .light-sheet .card{min-height:0}
+  /* botão flutuante: menor e some enquanto a pessoa rola */
+  .wa-float{right:16px;bottom:16px}
+  .wa-float.show.scrolling{transform:translateY(140%);opacity:0}
+}
+@media (max-width:600px){.svc-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.reveal-clip{clip-path:none}.light-sheet{transform:none!important}.gold{animation:none}}

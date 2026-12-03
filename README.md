@@ -21,11 +21,11 @@ Samira Rocha Site/
 ├── index.html          → estrutura e textos da página
 ├── css/style.css       → todo o visual (paleta e fontes nas variáveis do :root)
 ├── js/main.js          → entrada do hero, revelações ao rolar, contadores, menu, parallax,
-│                          serviços em scroll horizontal, FAQ e cursor
+│                          menu com indicador, cor de fundo por seção, botões magnéticos, FAQ e cursor
 ├── js/efeitos.js       → máscara "SAMIRA" (canvas), linha do tempo, credencial 3D,
 │                          antes/depois, quiz e botão flutuante de WhatsApp
 ├── js/hero-webgl.js    → shader do hero: nuvens e cabelo em movimento, câmera na mão, rolagem
-├── img/                → fotos (.webp) + hero-mascara.png (máscara do céu e do cabelo)
+├── img/                → fotos (.webp), hero-mascara.png (céu e cabelo), favicon.svg e og.jpg (prévia do link)
 ├── video/              → coloque aqui um hero.mp4 (opcional, veja abaixo)
 ├── TECNICAS.md         → explicação de cada técnica usada, para reaproveitar em outros sites
 └── README.md
@@ -45,6 +45,10 @@ Samira Rocha Site/
 | Velocidade das nuvens            | variáveis `dc` e `wisp` no shader de `js/hero-webgl.js`              |
 
 > **Trocou a foto do hero?** A `img/hero-mascara.png` foi desenhada para essa foto: o canal vermelho marca o céu e o verde marca o cabelo. Com outra foto, gere uma máscara nova (veja o `TECNICAS.md`) ou o vento vai aparecer no lugar errado.
+
+## Antes de publicar (prévia do link)
+
+No `<head>` do `index.html`, troque `og:image` e `og:url` pelo endereço completo do site (ex.: `https://seudominio.com.br/img/og.jpg`). Sem isso, a prévia não aparece quando o link é compartilhado no WhatsApp ou no Instagram. Confira também os dados do bloco `application/ld+json` (cidade e telefone).
 
 ## Vídeo no hero (opcional)
 
